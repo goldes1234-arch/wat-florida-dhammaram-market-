@@ -109,10 +109,8 @@ class EventAccessTest extends TestCase
     {
         $ref = new \ReflectionClass(Auth::class);
         $cache = $ref->getProperty('userCache');
-        $cache->setAccessible(true);
         $cache->setValue(null, null);
         $resolved = $ref->getProperty('resolved');
-        $resolved->setAccessible(true);
         $resolved->setValue(null, false);
     }
 }

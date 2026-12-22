@@ -1,7 +1,8 @@
 (function () {
   'use strict';
 
-  // Auto-dismiss flash alerts after a few seconds.
+  // Auto-dismiss non-critical success alerts after a few seconds. Error alerts stay visible
+  // so keyboard and screen-reader users have time to read the problem and its next step.
   document.querySelectorAll('.alert[data-autodismiss]').forEach(function (el) {
     setTimeout(function () {
       el.style.transition = 'opacity .4s ease';

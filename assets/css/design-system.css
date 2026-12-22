@@ -218,11 +218,13 @@ label, .form-label {
   transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
 }
 .form-control:focus {
-  outline: none;
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
   border-color: var(--color-primary);
   background: rgba(255, 255, 255, .8);
   box-shadow: 0 0 0 4px var(--color-primary-light);
 }
+.form-control:focus:not(:focus-visible) { outline: none; }
 .form-control:hover:not(:focus) { border-color: #DCA83A; }
 textarea.form-control { resize: vertical; min-height: 100px; }
 select.form-control { cursor: pointer; }
@@ -439,4 +441,13 @@ table.table tbody tr:hover { background: var(--color-primary-light); }
   justify-content: center;
   color: var(--color-text-faint);
   font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

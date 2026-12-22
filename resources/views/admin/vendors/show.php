@@ -112,8 +112,8 @@
         </thead>
         <tbody>
           <?php foreach ($history as $booking): ?>
-            <tr onclick="location.href='<?= base_url('admin/bookings/' . $booking['id']) ?>'" style="cursor:pointer;">
-              <td><?= e($booking['event_name_th']) ?></td>
+            <tr>
+              <td><a href="<?= base_url('admin/bookings/' . $booking['id']) ?>"><?= e($booking['event_name_th']) ?></a></td>
               <td><strong><?= e($booking['lot_code']) ?></strong></td>
               <td><?= e($booking['booking_code']) ?></td>
               <td><span class="<?= booking_status_badge_class($booking['status']) ?>"><?= booking_status_label($booking['status']) ?></span></td>

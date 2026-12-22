@@ -11,8 +11,10 @@ if ($locale === 'en') {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFF8E8">
 <title><?= e(__('public.receipt_title')) ?> <?= e($booking['booking_code']) ?> · <?= e($settings['org_name'] ?: __('common.app_name')) ?></title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= asset('css/design-system.css') ?>">
 <link rel="stylesheet" href="<?= asset('css/public.css') ?>">

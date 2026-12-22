@@ -88,15 +88,12 @@ class GalleryImageService
 
         $full = self::resized($source, $fullSize);
         $okFull = self::write($full, $dir . '/' . $name, $format);
-        imagedestroy($full);
 
         $okThumb = true;
         if ($withThumb) {
             $thumb = self::resized($source, self::THUMB_SIZE);
             $okThumb = self::write($thumb, $dir . '/thumbs/' . $name, $format);
-            imagedestroy($thumb);
         }
-        imagedestroy($source);
 
         if (!$okFull || !$okThumb) {
             @unlink($dir . '/' . $name);

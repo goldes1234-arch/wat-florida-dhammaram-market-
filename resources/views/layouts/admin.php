@@ -17,6 +17,7 @@ if ($active !== '' && str_contains((string) $content, '<h1')) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFF8E8">
 <title><?= e($title ?? __('nav.dashboard')) ?> · <?= e(__('common.app_name')) ?></title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -83,7 +84,7 @@ if ($active !== '' && str_contains((string) $content, '<h1')) {
   <div class="admin-main">
     <header class="admin-topbar">
       <div class="topbar-title-group">
-        <button type="button" class="sidebar-toggle" data-toggle="#adminSidebar"><?= icon('menu') ?></button>
+        <button type="button" class="sidebar-toggle" data-toggle="#adminSidebar" aria-label="<?= e(__('nav.menu')) ?>"><?= icon('menu') ?></button>
         <h1><?= e($topbarTitle) ?></h1>
       </div>
       <div class="topbar-user">

@@ -54,7 +54,7 @@
     <div class="form-row">
       <div class="form-group">
         <label><?= __('settings.website_url') ?></label>
-        <input type="url" name="website_url" class="form-control" value="<?= e($settings['website_url'] ?? '') ?>" placeholder="https://...">
+        <input type="url" name="website_url" class="form-control" value="<?= e($settings['website_url'] ?? '') ?>" placeholder="https://…" autocomplete="url">
       </div>
       <div class="form-group">
         <label><?= __('settings.facebook_url') ?></label>
@@ -68,7 +68,7 @@
       </div>
       <div class="form-group">
         <label><?= __('settings.youtube_url') ?></label>
-        <input type="url" name="youtube_url" class="form-control" value="<?= e($settings['youtube_url'] ?? '') ?>" placeholder="https://youtube.com/@...">
+        <input type="url" name="youtube_url" class="form-control" value="<?= e($settings['youtube_url'] ?? '') ?>" placeholder="https://youtube.com/@…" autocomplete="url">
       </div>
     </div>
     <div class="form-group">
@@ -108,7 +108,7 @@
       </div>
       <div class="form-group">
         <label><?= __('settings.channel_url') ?></label>
-        <input type="url" name="url" form="social-add-form" class="form-control" placeholder="https://..." required>
+      <input type="url" name="url" form="social-add-form" class="form-control" placeholder="https://…" autocomplete="url" required>
       </div>
       <div class="form-group" style="flex:0 0 auto;">
         <button type="submit" form="social-add-form" class="btn btn-primary"><?= __('settings.add_channel') ?></button>
@@ -174,15 +174,15 @@
 
     <div class="form-group">
       <label><?= __('settings.stripe_publishable_key') ?></label>
-      <input type="text" name="stripe_publishable_key" class="form-control" value="<?= e($settings['stripe_publishable_key'] ?? '') ?>" placeholder="pk_test_...">
+      <input type="text" name="stripe_publishable_key" class="form-control" value="<?= e($settings['stripe_publishable_key'] ?? '') ?>" placeholder="pk_test_…" autocomplete="off">
     </div>
     <div class="form-group">
       <label><?= __('settings.stripe_secret_key') ?></label>
-      <input type="text" name="stripe_secret_key" class="form-control" value="<?= e($settings['stripe_secret_key'] ?? '') ?>" placeholder="sk_test_...">
+      <input type="text" name="stripe_secret_key" class="form-control" value="<?= e($settings['stripe_secret_key'] ?? '') ?>" placeholder="sk_test_…" autocomplete="off">
     </div>
     <div class="form-group">
       <label><?= __('settings.stripe_webhook_secret') ?></label>
-      <input type="text" name="stripe_webhook_secret" class="form-control" value="<?= e($settings['stripe_webhook_secret'] ?? '') ?>" placeholder="whsec_...">
+      <input type="text" name="stripe_webhook_secret" class="form-control" value="<?= e($settings['stripe_webhook_secret'] ?? '') ?>" placeholder="whsec_…" autocomplete="off">
     </div>
 
     <div class="checkbox-row mb-2">

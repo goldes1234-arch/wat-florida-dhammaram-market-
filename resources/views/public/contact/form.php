@@ -34,26 +34,26 @@
     <div class="card-header"><h3><?= __('contact.form_title') ?></h3></div>
     <form method="post" action="<?= base_url('contact') ?>">
       <?= csrf_field() ?>
-      <div class="hp-field"><label>Website</label><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="hp-field"><label for="contact-website">Website</label><input id="contact-website" type="text" name="website" tabindex="-1" autocomplete="off"></div>
 
       <div class="form-group">
-        <label><?= __('contact.form_name') ?></label>
-        <input type="text" name="name" class="form-control" value="<?= e(old('name')) ?>" required>
+        <label for="contact-name"><?= __('contact.form_name') ?></label>
+        <input id="contact-name" type="text" name="name" class="form-control" autocomplete="name" value="<?= e(old('name')) ?>" required>
       </div>
       <div class="form-row">
         <div class="form-group">
-          <label><?= __('contact.form_email') ?> <span class="optional-tag">(<?= __('common.optional') ?>)</span></label>
-          <input type="email" name="email" class="form-control" value="<?= e(old('email')) ?>">
+          <label for="contact-email"><?= __('contact.form_email') ?> <span class="optional-tag">(<?= __('common.optional') ?>)</span></label>
+          <input id="contact-email" type="email" name="email" class="form-control" autocomplete="email" value="<?= e(old('email')) ?>">
         </div>
         <div class="form-group">
-          <label><?= __('contact.form_phone') ?> <span class="optional-tag">(<?= __('common.optional') ?>)</span></label>
-          <input type="text" name="phone" class="form-control" value="<?= e(old('phone')) ?>">
+          <label for="contact-phone"><?= __('contact.form_phone') ?> <span class="optional-tag">(<?= __('common.optional') ?>)</span></label>
+          <input id="contact-phone" type="tel" name="phone" class="form-control" autocomplete="tel" value="<?= e(old('phone')) ?>">
         </div>
       </div>
       <p class="form-hint mb-4"><?= __('contact.missing_contact') ?></p>
       <div class="form-group">
-        <label><?= __('contact.form_message') ?></label>
-        <textarea name="message" class="form-control" rows="5" required><?= e(old('message')) ?></textarea>
+        <label for="contact-message"><?= __('contact.form_message') ?></label>
+        <textarea id="contact-message" name="message" class="form-control" rows="5" required><?= e(old('message')) ?></textarea>
       </div>
 
       <button type="submit" class="btn btn-primary btn-lg btn-block"><?= __('contact.form_submit') ?></button>

@@ -234,8 +234,8 @@ $revenueMethodTotal = array_sum($revenueMethodData);
           </thead>
           <tbody>
             <?php foreach ($recentBookings as $b): ?>
-              <tr onclick="location.href='<?= base_url('admin/bookings/' . $b['id']) ?>'" style="cursor:pointer;">
-                <td><strong><?= e($b['booking_code']) ?></strong></td>
+              <tr>
+                <td><a href="<?= base_url('admin/bookings/' . $b['id']) ?>"><strong><?= e($b['booking_code']) ?></strong></a></td>
                 <td><?= e($b['event_name_th']) ?></td>
                 <td><?= e($b['booker_name']) ?></td>
                 <td><span class="<?= booking_status_badge_class($b['status']) ?>"><?= booking_status_label($b['status']) ?></span></td>

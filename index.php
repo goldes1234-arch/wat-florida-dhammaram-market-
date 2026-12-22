@@ -28,6 +28,10 @@ Env::load(BASE_PATH . '/.env');
 App::boot(require BASE_PATH . '/config/config.php');
 
 session_name('temple_market_session');
+ini_set('session.use_strict_mode', '1');
+ini_set('session.cookie_httponly', '1');
+ini_set('session.cookie_secure', (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? '1' : '0');
+ini_set('session.cookie_samesite', 'Lax');
 session_start();
 
 // Defense-in-depth headers on every response. CSP keeps 'unsafe-inline' for

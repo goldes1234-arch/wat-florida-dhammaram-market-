@@ -17,22 +17,22 @@
 
   <form method="post" action="<?= base_url('events/' . $event['slug'] . '/book/' . $lot['id']) ?>" enctype="multipart/form-data">
     <?= csrf_field() ?>
-    <div class="hp-field"><label>Website</label><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+    <div class="hp-field"><label for="booking-website">Website</label><input id="booking-website" type="text" name="website" tabindex="-1" autocomplete="off"></div>
 
     <div class="card mb-6">
       <div class="card-header"><h3><?= __('public.your_info') ?></h3></div>
       <div class="form-group">
-        <label><?= __('booking.booker_name') ?></label>
-        <input type="text" name="booker_name" class="form-control" value="<?= e(old('booker_name')) ?>" required>
+        <label for="booker-name"><?= __('booking.booker_name') ?></label>
+        <input id="booker-name" type="text" name="booker_name" class="form-control" autocomplete="name" value="<?= e(old('booker_name')) ?>" required>
       </div>
       <div class="form-row">
         <div class="form-group">
-          <label><?= __('booking.booker_phone') ?></label>
-          <input type="text" name="booker_phone" class="form-control" value="<?= e(old('booker_phone')) ?>" required>
+          <label for="booker-phone"><?= __('booking.booker_phone') ?></label>
+          <input id="booker-phone" type="tel" name="booker_phone" class="form-control" autocomplete="tel" value="<?= e(old('booker_phone')) ?>" required>
         </div>
         <div class="form-group">
-          <label><?= __('booking.booker_email') ?> <span class="optional-tag">(<?= __('common.optional') ?>)</span></label>
-          <input type="email" name="booker_email" class="form-control" value="<?= e(old('booker_email')) ?>">
+          <label for="booker-email"><?= __('booking.booker_email') ?> <span class="optional-tag">(<?= __('common.optional') ?>)</span></label>
+          <input id="booker-email" type="email" name="booker_email" class="form-control" autocomplete="email" value="<?= e(old('booker_email')) ?>">
         </div>
       </div>
       <div class="form-group">

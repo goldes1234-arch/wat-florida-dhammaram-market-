@@ -97,13 +97,13 @@ $allCount = array_sum($statusCounts);
         <tbody>
           <?php foreach ($bookings as $b): ?>
             <?php $deletable = in_array($b['status'], ['rejected', 'cancelled'], true); ?>
-            <tr onclick="location.href='<?= base_url('admin/bookings/' . $b['id']) ?>'" style="cursor:pointer;">
-              <td onclick="event.stopPropagation()" class="cell-select">
+            <tr>
+              <td class="cell-select">
                 <?php if ($deletable): ?>
                   <input type="checkbox" name="ids[]" value="<?= (int) $b['id'] ?>" class="booking-row-checkbox">
                 <?php endif; ?>
               </td>
-              <td data-label="<?= e(__('booking.code')) ?>"><strong><?= e($b['booking_code']) ?></strong></td>
+              <td data-label="<?= e(__('booking.code')) ?>"><a href="<?= base_url('admin/bookings/' . $b['id']) ?>"><strong><?= e($b['booking_code']) ?></strong></a></td>
               <td data-label="<?= e(__('event.singular')) ?>"><?= e($b['event_name_th']) ?></td>
               <td data-label="<?= e(__('lot.singular')) ?>"><?= e($b['lot_code']) ?></td>
               <td data-label="<?= e(__('booking.booker_name')) ?>"><?= e($b['booker_name']) ?><br><span class="text-sm text-muted"><?= e($b['booker_phone']) ?></span></td>

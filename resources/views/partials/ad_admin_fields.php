@@ -14,7 +14,7 @@ $v = static fn (string $key) => e((string) ($ad[$key] ?? ''));
   </div>
   <div class="form-group">
     <label><?= __('settings.ads_link_url') ?></label>
-    <input type="url" name="link_url" class="form-control" value="<?= $v('link_url') ?>" placeholder="https://...">
+    <input type="url" name="link_url" class="form-control" value="<?= $v('link_url') ?>" placeholder="https://…" autocomplete="url">
   </div>
 </div>
 <p class="form-hint mb-4"><?= __('settings.ads_link_url_hint') ?></p>
@@ -41,12 +41,12 @@ $v = static fn (string $key) => e((string) ($ad[$key] ?? ''));
 <div class="form-row">
   <div class="form-group">
     <label><?= __('ads.field_map') ?></label>
-    <input type="url" name="map_url" class="form-control" value="<?= $v('map_url') ?>" placeholder="https://maps.app.goo.gl/...">
+    <input type="url" name="map_url" class="form-control" value="<?= $v('map_url') ?>" placeholder="https://maps.app.goo.gl/…" autocomplete="url">
     <p class="form-hint"><?= __('ads.field_map_hint') ?></p>
   </div>
   <div class="form-group">
     <label><?= __('ads.field_line') ?></label>
-    <input type="url" name="line_url" class="form-control" value="<?= $v('line_url') ?>" placeholder="https://line.me/ti/p/...">
+    <input type="url" name="line_url" class="form-control" value="<?= $v('line_url') ?>" placeholder="https://line.me/ti/p/…" autocomplete="url">
     <p class="form-hint"><?= __('ads.field_line_hint') ?></p>
   </div>
 </div>

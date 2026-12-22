@@ -135,8 +135,8 @@ foreach ($trend as $r) {
               $booked = (int) $ev['booked_lots'];
               $sellThrough = $total > 0 ? round($booked / $total * 100, 1) : 0.0;
               ?>
-              <tr onclick="location.href='<?= base_url('admin/reports?event_id=' . $ev['id']) ?>'" style="cursor:pointer;">
-                <td><strong><?= e($ev['name_th']) ?></strong></td>
+              <tr>
+                <td><a href="<?= base_url('admin/reports?event_id=' . $ev['id']) ?>"><strong><?= e($ev['name_th']) ?></strong></a></td>
                 <td><?= e(date('m/d/Y', strtotime($ev['start_date']))) ?></td>
                 <td><?= $booked ?> / <?= $total ?></td>
                 <td><?= e((string) $sellThrough) ?>%</td>
@@ -167,8 +167,8 @@ foreach ($trend as $r) {
         </thead>
         <tbody>
           <?php foreach ($topVendors as $v): ?>
-            <tr<?= \App\Core\Auth::isFinance() ? '' : ' onclick="location.href=\'' . base_url('admin/vendors/' . $v['id']) . '\'" style="cursor:pointer;"' ?>>
-              <td><strong><?= e($v['name']) ?></strong></td>
+            <tr>
+              <td><?php if (!\App\Core\Auth::isFinance()): ?><a href="<?= base_url('admin/vendors/' . $v['id']) ?>"><strong><?= e($v['name']) ?></strong></a><?php else: ?><strong><?= e($v['name']) ?></strong><?php endif; ?></td>
               <td><?= e($v['phone']) ?></td>
               <td><span class="badge badge-indigo"><?= (int) $v['booking_count'] ?></span></td>
               <td><?= money((float) $v['revenue']) ?></td>

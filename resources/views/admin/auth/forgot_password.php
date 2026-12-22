@@ -4,7 +4,7 @@
   <?= csrf_field() ?>
   <div class="form-group">
     <label for="email"><?= __('auth.email') ?></label>
-    <input type="email" id="email" name="email" class="form-control" value="<?= e(old('email')) ?>" required autofocus>
+    <input type="email" id="email" name="email" class="form-control" autocomplete="email" value="<?= e(old('email')) ?>" required autofocus>
   </div>
   <button type="submit" class="btn btn-primary btn-block btn-lg"><?= __('auth.send_reset_link_button') ?></button>
 </form>

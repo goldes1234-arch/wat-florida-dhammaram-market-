@@ -18,8 +18,8 @@
     </thead>
     <tbody>
       <?php foreach ($bookings as $b): ?>
-        <tr onclick="location.href='<?= base_url('admin/checkin/' . $b['booking_code']) ?>'" style="cursor:pointer;">
-          <td><strong><?= e($b['booking_code']) ?></strong></td>
+        <tr>
+          <td><a href="<?= base_url('admin/checkin/' . $b['booking_code']) ?>"><strong><?= e($b['booking_code']) ?></strong></a></td>
           <td><?= e($b['booker_name']) ?></td>
           <td><?= e($b['booker_phone']) ?></td>
           <td><?= e($b['lot_code']) ?></td>

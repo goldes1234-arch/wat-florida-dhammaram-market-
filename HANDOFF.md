@@ -23,6 +23,7 @@
 ## Commit ล่าสุด
 
 ```text
+7d74d5f Add AI handoff documentation
 fa48eb9 Fix gallery pause state styling
 c57e2dd Show gallery autoplay state
 646f426 Add gallery autoplay controls
@@ -30,7 +31,7 @@ efeadd4 Add warm section backgrounds and ambient motion
 90cc9eb Improve public UX accessibility and copy
 ```
 
-ทั้ง `origin/main` และ `origin/staging` อยู่ที่ `fa48eb9` แล้ว
+ทั้ง `origin/main` และ `origin/staging` อยู่ที่ `7d74d5f` แล้ว โดย commit ที่มีการเปลี่ยนแปลงหน้าเว็บล่าสุดคือ `fa48eb9` เอกสารฉบับนี้ไม่มีการเปลี่ยนแปลงระบบหน้าเว็บ
 
 หมายเหตุ: local branch ชื่อ `staging` อาจยังค้างอยู่ที่ commit เก่า แต่ remote `origin/staging` เป็นเวอร์ชันล่าสุด ให้ใช้ `main` หรือ pull จาก remote ก่อนทำงานต่อ
 

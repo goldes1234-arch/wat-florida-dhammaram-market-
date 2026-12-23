@@ -340,6 +340,11 @@
       rotator.classList.toggle('is-paused', userPaused);
       if (!rotationToggle) return;
       rotationToggle.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+      var actionLabel = userPaused
+        ? rotationToggle.getAttribute('data-resume-label')
+        : rotationToggle.getAttribute('data-pause-label');
+      rotationToggle.setAttribute('aria-label', actionLabel);
+      rotationToggle.setAttribute('title', actionLabel);
     }
     rotator.addEventListener('mouseenter', function () { hoverPaused = true; });
     rotator.addEventListener('mouseleave', function () { hoverPaused = false; });

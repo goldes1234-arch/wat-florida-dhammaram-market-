@@ -4,6 +4,17 @@ namespace App\Models;
 
 class GalleryPhoto extends Model
 {
+    private static ?bool $hasEventId = null;
+
+    private static function supportsEventAlbums(): bool
+    {
+        if (self::$hasEventId === null) {
+            $stmt = self::db()->query("SHOW COLUMNS FROM gallery_photos LIKE 'event_id'");
+            self::$hasEventId = (bool) $stmt->fetch();
+        }
+        return self::$hasEventId;
+    }
+
     public static function all(): array
     {
         return self::db()->query('SELECT * FROM gallery_photos ORDER BY sort_order, id')->fetchAll();
@@ -11,7 +22,7 @@ class GalleryPhoto extends Model
 
     public static function count(?int $eventId = null): int
     {
-        if ($eventId === null) {
+        if ($eventId === null || !self::supportsEventAlbums()) {
             return (int) self::db()->query('SELECT COUNT(*) FROM gallery_photos')->fetchColumn();
         }
         $stmt = self::db()->prepare('SELECT COUNT(*) FROM gallery_photos WHERE event_id = :event');
@@ -23,16 +34,20 @@ class GalleryPhoto extends Model
     public static function page(int $page, int $perPage, ?int $eventId = null): array
     {
         $perPage = max(1, $perPage);
-        $sql = 'SELECT * FROM gallery_photos' . ($eventId !== null ? ' WHERE event_id = :event' : '')
+        $filterByEvent = $eventId !== null && self::supportsEventAlbums();
+        $sql = 'SELECT * FROM gallery_photos' . ($filterByEvent ? ' WHERE event_id = :event' : '')
             . ' ORDER BY sort_order, id LIMIT ' . $perPage . ' OFFSET ' . ((max(1, $page) - 1) * $perPage);
         $stmt = self::db()->prepare($sql);
-        $stmt->execute($eventId !== null ? ['event' => $eventId] : []);
+        $stmt->execute($filterByEvent ? ['event' => $eventId] : []);
         return $stmt->fetchAll();
     }
 
     /** Events that have at least one photo, for the album filter chips. */
     public static function albums(): array
     {
+        if (!self::supportsEventAlbums()) {
+            return [];
+        }
         return self::db()->query(
             'SELECT events.id, events.name_th, events.name_en, COUNT(gallery_photos.id) AS photo_count
              FROM gallery_photos
@@ -53,24 +68,32 @@ class GalleryPhoto extends Model
     public static function create(string $imagePath, ?string $thumbPath, ?string $caption, ?int $eventId = null): int
     {
         $next = (int) self::db()->query('SELECT COALESCE(MAX(sort_order), 0) + 1 FROM gallery_photos')->fetchColumn();
-        $stmt = self::db()->prepare(
-            'INSERT INTO gallery_photos (image_path, thumb_path, caption, event_id, sort_order)
-             VALUES (:image_path, :thumb_path, :caption, :event_id, :sort_order)'
-        );
-        $stmt->execute([
+        $hasEventId = self::supportsEventAlbums();
+        $columns = 'image_path, thumb_path, caption' . ($hasEventId ? ', event_id' : '') . ', sort_order';
+        $values = ':image_path, :thumb_path, :caption' . ($hasEventId ? ', :event_id' : '') . ', :sort_order';
+        $params = [
             'image_path' => $imagePath,
             'thumb_path' => $thumbPath,
             'caption' => $caption ?: null,
-            'event_id' => $eventId ?: null,
             'sort_order' => $next,
-        ]);
+        ];
+        if ($hasEventId) {
+            $params['event_id'] = $eventId ?: null;
+        }
+        $stmt = self::db()->prepare("INSERT INTO gallery_photos ($columns) VALUES ($values)");
+        $stmt->execute($params);
         return (int) self::db()->lastInsertId();
     }
 
     public static function updateDetails(int $id, ?string $caption, ?int $eventId): void
     {
-        self::db()->prepare('UPDATE gallery_photos SET caption = :caption, event_id = :event_id WHERE id = :id')
-            ->execute(['caption' => $caption ?: null, 'event_id' => $eventId ?: null, 'id' => $id]);
+        if (self::supportsEventAlbums()) {
+            self::db()->prepare('UPDATE gallery_photos SET caption = :caption, event_id = :event_id WHERE id = :id')
+                ->execute(['caption' => $caption ?: null, 'event_id' => $eventId ?: null, 'id' => $id]);
+            return;
+        }
+        self::db()->prepare('UPDATE gallery_photos SET caption = :caption WHERE id = :id')
+            ->execute(['caption' => $caption ?: null, 'id' => $id]);
     }
 
     /**

@@ -781,6 +781,7 @@ return [
     'public.gallery_back' => 'กลับหน้าแรก',
     'public.gallery_empty' => 'ยังไม่มีรูปภาพ',
     'public.gallery_title' => 'บรรยากาศงานของเรา',
+    'public.gallery_toggle_autoplay' => 'หยุดหรือเล่นภาพอัตโนมัติ',
     'public.ad_visit' => 'ดูร้านค้า',
     'public.ad_view_photo' => 'ดูรูปใหญ่',
     'public.ad_view_photos' => 'ดูรูป :count รูป',

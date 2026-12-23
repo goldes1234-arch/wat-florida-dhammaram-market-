@@ -9,7 +9,7 @@
 .skip-link:focus { transform: translateY(0); color: #fff; text-decoration: none; }
 .public-nav a:focus-visible, .nav-toggle:focus-visible, .nav-dropdown-toggle:focus-visible,
 .btn:focus-visible, .chip:focus-visible, .photo-grid-item:focus-visible,
-.mosaic-tile:focus-visible, .lightbox-overlay button:focus-visible {
+.mosaic-tile:focus-visible, .mosaic-rotation-toggle:focus-visible, .lightbox-overlay button:focus-visible {
   outline: 3px solid var(--color-primary); outline-offset: 3px;
 }
 .lightbox-overlay button:focus-visible { outline-color: #fff; }
@@ -695,6 +695,33 @@ body.lightbox-open { overflow: hidden; }
 
 /* Rotating big mosaic tile: slides stacked, the active one fades in and drifts slowly (Ken Burns). */
 .mosaic-tile.is-rotating { cursor: pointer; }
+.mosaic-rotation-toggle {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 50%;
+  background: rgba(36, 28, 16, .62);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(36, 28, 16, .22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color .18s ease, transform .18s ease;
+}
+.mosaic-rotation-toggle:hover { background: rgba(36, 28, 16, .78); transform: scale(1.05); }
+.mosaic-rotation-toggle .icon { width: 17px; height: 17px; }
+.mosaic-toggle-icon { display: inline-flex; align-items: center; justify-content: center; }
+.mosaic-toggle-icon.is-play { display: none; }
+.mosaic-rotation-toggle.is-paused .mosaic-toggle-icon.is-pause { display: none; }
+.mosaic-rotation-toggle.is-paused .mosaic-toggle-icon.is-play { display: inline-flex; }
 .mosaic-slide { position: absolute; inset: 0; display: block; opacity: 0; z-index: 0; transition: opacity 1s ease; }
 .mosaic-slide.is-active { opacity: 1; z-index: 1; }
 .mosaic-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }

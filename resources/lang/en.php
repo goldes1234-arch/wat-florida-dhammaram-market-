@@ -781,6 +781,7 @@ return [
     'public.gallery_back' => 'Back to home',
     'public.gallery_empty' => 'No photos yet.',
     'public.gallery_title' => 'Photos from our events',
+    'public.gallery_toggle_autoplay' => 'Pause or resume photo rotation',
     'public.ad_visit' => 'Visit shop',
     'public.ad_view_photo' => 'View photo',
     'public.ad_view_photos' => 'View :count photos',

@@ -272,6 +272,10 @@ $lightboxAttrs = static fn (array $gp): string => 'data-lightbox-src="' . e(uplo
             <?php if (!empty($gp['caption'])): ?><span class="mosaic-caption"><?= e($gp['caption']) ?></span><?php endif; ?>
           </a>
         <?php endforeach; ?>
+        <button type="button" class="mosaic-rotation-toggle" aria-pressed="false" aria-label="<?= e(__('public.gallery_toggle_autoplay')) ?>" title="<?= e(__('public.gallery_toggle_autoplay')) ?>">
+          <span class="mosaic-toggle-icon is-pause"><?= icon('pause') ?></span>
+          <span class="mosaic-toggle-icon is-play"><?= icon('play') ?></span>
+        </button>
       </div>
     <?php else: ?>
       <?php $gp = $bigPhotos[0]; ?>

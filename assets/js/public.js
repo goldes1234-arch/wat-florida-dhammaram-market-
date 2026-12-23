@@ -334,11 +334,32 @@
   var rotator = document.getElementById('mosaicRotator');
   if (rotator && !prefersReducedMotion) {
     var slides = Array.prototype.slice.call(rotator.querySelectorAll('.mosaic-slide'));
-    var slideIndex = 0, rotatorPaused = false;
-    ['mouseenter', 'focusin'].forEach(function (ev) { rotator.addEventListener(ev, function () { rotatorPaused = true; }); });
-    ['mouseleave', 'focusout'].forEach(function (ev) { rotator.addEventListener(ev, function () { rotatorPaused = false; }); });
+    var slideIndex = 0, hoverPaused = false, focusPaused = false, userPaused = false;
+    var rotationToggle = rotator.querySelector('.mosaic-rotation-toggle');
+    function syncRotatorPauseState() {
+      rotator.classList.toggle('is-paused', userPaused);
+      if (!rotationToggle) return;
+      rotationToggle.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+    }
+    rotator.addEventListener('mouseenter', function () { hoverPaused = true; });
+    rotator.addEventListener('mouseleave', function () { hoverPaused = false; });
+    rotator.addEventListener('focusin', function () { focusPaused = true; });
+    rotator.addEventListener('focusout', function () { focusPaused = false; });
+    if (rotationToggle) {
+      rotationToggle.addEventListener('click', function (event) {
+        event.stopPropagation();
+        userPaused = !userPaused;
+        if (!userPaused) {
+          // An explicit resume wins over the temporary hover/focus pause until
+          // the user leaves and re-enters the mosaic.
+          hoverPaused = false;
+          focusPaused = false;
+        }
+        syncRotatorPauseState();
+      });
+    }
     setInterval(function () {
-      if (rotatorPaused || document.hidden || slides.length < 2) return;
+      if (hoverPaused || focusPaused || userPaused || document.hidden || slides.length < 2) return;
       slides[slideIndex].classList.remove('is-active');
       slideIndex = (slideIndex + 1) % slides.length;
       slides[slideIndex].classList.add('is-active');

@@ -86,8 +86,12 @@ class ImageOptimizerService
         } catch (\PDOException $e) {
             // thumb_path arrives with a migration; until it has run (a few minutes after a deploy) the admin pages must still load.
         }
-        foreach ($pdo->query('SELECT id, banner_image FROM events WHERE banner_image IS NOT NULL AND banner_thumb IS NULL AND deleted_at IS NULL ORDER BY id')->fetchAll() as $r) {
-            $items[] = ['kind' => 'event_banner', 'id' => (int) $r['id'], 'path' => $r['banner_image']];
+        try {
+            foreach ($pdo->query('SELECT id, banner_image FROM events WHERE banner_image IS NOT NULL AND banner_thumb IS NULL AND deleted_at IS NULL ORDER BY id')->fetchAll() as $r) {
+                $items[] = ['kind' => 'event_banner', 'id' => (int) $r['id'], 'path' => $r['banner_image']];
+            }
+        } catch (\PDOException $e) {
+            // banner_thumb arrives with a migration; keep admin pages usable until it has run.
         }
         foreach ($pdo->query('SELECT id, image_path FROM event_photos ORDER BY id')->fetchAll() as $r) {
             if (self::needsShrinking($r['image_path'], GalleryImageService::FULL_SIZE, self::BIG_FILE_BYTES)) {

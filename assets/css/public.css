@@ -15,6 +15,20 @@
 .lightbox-overlay button:focus-visible { outline-color: #fff; }
 .public-main:focus { outline: none; }
 
+/* A barely-there paper grain keeps the warm background from feeling flat without
+   competing with photos, Thai text, or the booking calls to action. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(194, 101, 12, .10) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,.42), transparent 72%);
+  opacity: .22;
+}
+
 .public-nav {
   background: var(--glass-bg-strong);
   backdrop-filter: var(--glass-blur);
@@ -126,6 +140,20 @@
   border-bottom: 1px solid var(--color-border-light);
   overflow: hidden;
 }
+.hero-band::before {
+  content: '';
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  top: -230px;
+  right: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(234,179,8,.28) 0%, rgba(234,179,8,0) 70%);
+  filter: blur(8px);
+  opacity: .75;
+  pointer-events: none;
+  animation: heroAmbientGlow 14s ease-in-out infinite alternate;
+}
 .hero-band::after {
   content: '';
   position: absolute; inset: 0;
@@ -133,6 +161,10 @@
   background-size: 22px 22px;
   mask-image: linear-gradient(180deg, rgba(0,0,0,.5), transparent 75%);
   pointer-events: none;
+}
+@keyframes heroAmbientGlow {
+  from { transform: translate3d(-16px, 8px, 0) scale(.96); }
+  to { transform: translate3d(24px, 28px, 0) scale(1.06); }
 }
 .hero-band .container { position: relative; z-index: 1; }
 .hero-band h1 { font-size: 34px; margin-bottom: 8px; }
@@ -184,7 +216,52 @@
 .hero-stat .hero-stat-value { font-size: 26px; font-weight: 800; color: var(--color-primary); letter-spacing: -.02em; }
 .hero-stat .hero-stat-label { font-size: 12.5px; color: var(--color-text-muted); font-weight: 600; }
 
-.section-title { font-size: 20px; margin: 0 0 18px; }
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  margin: 0 0 18px;
+}
+.section-title::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  box-shadow: 0 0 0 5px rgba(224, 139, 29, .12);
+}
+
+/* Home-page section rhythm: each band gets its own soft tone so long pages are
+   easier to scan, while the transparent gradients keep the site feeling airy. */
+.home-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0 -20px 28px;
+  padding: 30px 20px 32px;
+  border: 1px solid rgba(234, 217, 186, .72);
+  border-radius: 24px;
+}
+.home-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(45% 80% at 96% 0%, rgba(234,179,8,.12), transparent 70%),
+    radial-gradient(40% 70% at 0% 100%, rgba(194,101,12,.08), transparent 72%);
+  opacity: .55;
+}
+.home-section-events { background: rgba(255,255,255,.45); }
+.home-section-process { background: linear-gradient(135deg, rgba(255,255,255,.70), rgba(252,234,203,.42)); }
+.home-section-shops { background: rgba(255,255,255,.36); }
+.home-section-gallery { background: linear-gradient(135deg, rgba(252,234,203,.48), rgba(255,255,255,.50)); }
+.home-section-faq { background: rgba(255,255,255,.48); }
+.home-section > :last-child { margin-bottom: 0; }
 
 /* How it works */
 .how-it-works { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 40px; }
@@ -223,10 +300,25 @@
 
 /* Slim strip under the hero for visitors/merit-makers (the hero itself speaks to stall vendors). */
 .visitor-strip {
+  position: relative;
+  overflow: hidden;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px;
   padding: 14px 20px; margin-bottom: 36px; border-radius: var(--radius-md);
   background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: var(--shadow-sm);
 }
+.visitor-strip::after,
+.follow-banner::after {
+  content: '';
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  right: -70px;
+  top: -88px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(234,179,8,.16), transparent 70%);
+  pointer-events: none;
+}
+.visitor-strip > *, .follow-banner > * { position: relative; z-index: 1; }
 .visitor-strip strong { font-size: 15px; }
 .visitor-links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; font-weight: 700; }
 
@@ -245,6 +337,8 @@
 
 /* Follow-us banner */
 .follow-banner {
+  position: relative;
+  overflow: hidden;
   display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
   background: var(--color-slate-light); border: 1px dashed var(--color-border);
   border-radius: var(--radius-lg); padding: 24px 28px; margin-bottom: 40px;
@@ -405,6 +499,12 @@
 .faq-item {
   background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-md);
   padding: 4px 18px; margin-bottom: 10px;
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+.faq-item:hover, .faq-item[open] {
+  border-color: var(--color-primary-light);
+  background: #fffdf8;
+  box-shadow: var(--shadow-sm);
 }
 .faq-item summary {
   cursor: pointer; padding: 14px 0; font-weight: 700; font-size: 14.5px;
@@ -428,6 +528,19 @@
 .contact-cta-banner .btn:hover { background: rgba(255,255,255,.92); }
 
 .public-main { padding: 36px 0 60px; }
+
+@media (max-width: 640px) {
+  .home-section {
+    margin-left: -20px;
+    margin-right: -20px;
+    padding: 26px 20px 28px;
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-band::before { animation: none; }
+}
 
 /* Event cards */
 .event-card {

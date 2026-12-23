@@ -109,8 +109,9 @@ $primaryCtaUrl = $featuredEvent ? base_url('events/' . $featuredEvent['slug']) :
   </div>
 </div>
 
+<section class="home-section home-section-events" aria-labelledby="events-title">
 <div id="events" class="scroll-anchor"></div>
-<h2 class="section-title"><?= __('public.events_section_title') ?></h2>
+<h2 id="events-title" class="section-title"><?= __('public.events_section_title') ?></h2>
 <?php if (!$gridEvents): ?>
   <?php if (!$featuredEvent): ?>
     <div class="empty-state">
@@ -174,6 +175,7 @@ $primaryCtaUrl = $featuredEvent ? base_url('events/' . $featuredEvent['slug']) :
     </ul>
   </details>
 <?php endif; ?>
+</section>
 
 <?php if (!empty($settings['line_oa_id']) || !empty($settings['org_email'])): ?>
   <div class="follow-banner">
@@ -209,7 +211,8 @@ $primaryCtaUrl = $featuredEvent ? base_url('events/' . $featuredEvent['slug']) :
   </div>
 <?php endif; ?>
 
-<h2 class="section-title"><?= __('public.how_it_works_title') ?></h2>
+<section class="home-section home-section-process" aria-labelledby="how-it-works-title">
+<h2 id="how-it-works-title" class="section-title"><?= __('public.how_it_works_title') ?></h2>
 <div class="how-it-works">
   <div class="how-it-works-step">
     <span class="step-number">1</span>
@@ -230,8 +233,15 @@ $primaryCtaUrl = $featuredEvent ? base_url('events/' . $featuredEvent['slug']) :
     <p><?= __('public.how_it_works_step3_desc') ?></p>
   </div>
 </div>
+</section>
 
-<?= partial('ads_section', ['advertisements' => $advertisements]) ?>
+<?php if (!empty($advertisements)): ?>
+  <section class="home-section home-section-shops">
+    <?= partial('ads_section', ['advertisements' => $advertisements]) ?>
+  </section>
+<?php else: ?>
+  <?= partial('ads_section', ['advertisements' => $advertisements]) ?>
+<?php endif; ?>
 
 <?php
 // Atmosphere photos only (event posters live on their own event cards). With 8+ photos the big tile
@@ -246,8 +256,9 @@ $thumbOf = static fn (array $gp): string => upload_url($gp['thumb_path'] ?: $gp[
 $lightboxAttrs = static fn (array $gp): string => 'data-lightbox-src="' . e(upload_url($gp['image_path'])) . '" data-lightbox-group="home-gallery" data-caption="' . e($gp['caption'] ?? '') . '" data-thumb="' . e($thumbOf($gp)) . '"';
 ?>
 <?php if ($galleryTotal): ?>
+  <section class="home-section home-section-gallery" aria-labelledby="gallery-title">
   <div class="ads-section-header">
-    <h2 class="section-title" style="margin-bottom:0;"><?= __('public.gallery_title') ?></h2>
+    <h2 id="gallery-title" class="section-title" style="margin-bottom:0;"><?= __('public.gallery_title') ?></h2>
     <?php if ($galleryTotal > 5): ?>
       <a href="<?= base_url('gallery') ?>" class="ads-list-shop-link"><?= __('public.gallery_view_all', ['count' => (string) $galleryTotal]) ?> &rarr;</a>
     <?php endif; ?>
@@ -283,9 +294,11 @@ $lightboxAttrs = static fn (array $gp): string => 'data-lightbox-src="' . e(uplo
       <a href="#" hidden <?= $lightboxAttrs($gp) ?>></a>
     <?php endforeach; ?>
   </div>
+  </section>
 <?php endif; ?>
 
-<h2 class="section-title"><?= __('public.faq_title') ?></h2>
+<section class="home-section home-section-faq" aria-labelledby="faq-title">
+<h2 id="faq-title" class="section-title"><?= __('public.faq_title') ?></h2>
 <div class="faq-section">
   <details class="faq-item">
     <summary><?= __('public.faq_q1') ?></summary>
@@ -322,3 +335,4 @@ $lightboxAttrs = static fn (array $gp): string => 'data-lightbox-src="' . e(uplo
   </div>
   <a href="<?= base_url('contact') ?>" class="btn btn-lg"><?= __('public.contact_banner_button') ?></a>
 </div>
+</section>

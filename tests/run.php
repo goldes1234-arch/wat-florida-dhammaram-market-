@@ -11,6 +11,16 @@
 require __DIR__ . '/bootstrap.php';
 require __DIR__ . '/TestCase.php';
 
+// Keep test progress output from sending headers before session-based tests run.
+// This preserves the real Session behavior while avoiding a false warning from
+// session_regenerate_id() in the dependency-free runner.
+ob_start();
+register_shutdown_function(static function (): void {
+    if (ob_get_level() > 0) {
+        ob_end_flush();
+    }
+});
+
 function discoverTestFiles(string $dir): array
 {
     $files = [];

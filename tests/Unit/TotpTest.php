@@ -19,6 +19,7 @@ class TotpTest extends TestCase
     {
         $ref = new \ReflectionClass(Totp::class);
         $encode = $ref->getMethod('base32Encode');
+        $encode->setAccessible(true);
         return $encode->invoke(null, '12345678901234567890');
     }
 

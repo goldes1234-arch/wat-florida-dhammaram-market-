@@ -720,8 +720,8 @@ body.lightbox-open { overflow: hidden; }
 .mosaic-rotation-toggle .icon { width: 17px; height: 17px; }
 .mosaic-toggle-state { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 12px; font-weight: 800; white-space: nowrap; }
 .mosaic-toggle-state.is-paused { display: none; }
-.mosaic-rotation-toggle.is-paused .mosaic-toggle-state.is-playing { display: none; }
-.mosaic-rotation-toggle.is-paused .mosaic-toggle-state.is-paused { display: inline-flex; }
+.mosaic-tile.is-paused .mosaic-toggle-state.is-playing { display: none; }
+.mosaic-tile.is-paused .mosaic-toggle-state.is-paused { display: inline-flex; }
 .mosaic-slide { position: absolute; inset: 0; display: block; opacity: 0; z-index: 0; transition: opacity 1s ease; }
 .mosaic-slide.is-active { opacity: 1; z-index: 1; }
 .mosaic-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }

@@ -7,7 +7,8 @@
     <form method="post" action="<?= base_url('my-booking') ?>">
       <?= csrf_field() ?>
       <div class="form-group">
-        <input type="text" name="booking_code" class="form-control" placeholder="TM-XXXXXX" style="text-transform:uppercase;">
+        <label for="lookup-booking-code"><?= __('booking.code') ?></label>
+        <input id="lookup-booking-code" type="text" name="booking_code" class="form-control" placeholder="TM-XXXXXX" style="text-transform:uppercase;" autocomplete="off" required>
       </div>
       <button type="submit" class="btn btn-primary btn-block"><?= __('public.search_button') ?></button>
     </form>
@@ -18,12 +19,12 @@
     <form method="post" action="<?= base_url('my-booking') ?>">
       <?= csrf_field() ?>
       <div class="form-group">
-        <label><?= __('booking.booker_phone') ?></label>
-        <input type="text" name="phone" class="form-control">
+        <label for="lookup-phone"><?= __('booking.booker_phone') ?></label>
+        <input id="lookup-phone" type="tel" name="phone" class="form-control" autocomplete="tel" inputmode="tel">
       </div>
       <div class="form-group">
-        <label><?= __('booking.booker_email') ?></label>
-        <input type="email" name="email" class="form-control">
+        <label for="lookup-email"><?= __('booking.booker_email') ?></label>
+        <input id="lookup-email" type="email" name="email" class="form-control" autocomplete="email">
       </div>
       <button type="submit" class="btn btn-secondary btn-block"><?= __('public.search_button') ?></button>
     </form>

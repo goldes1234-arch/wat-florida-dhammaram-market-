@@ -3,6 +3,7 @@
 return [
     // common
     'common.app_name' => 'Market Booking System',
+    'common.skip_to_content' => 'Skip to content',
     'common.save' => 'Save',
     'common.cancel' => 'Cancel',
     'common.edit' => 'Edit',
@@ -807,7 +808,7 @@ return [
     'public.follow_title' => "Haven't found the right event yet?",
     'public.follow_text' => "Follow us for new event announcements — don't miss out",
     'public.follow_line' => 'Follow on LINE',
-    'public.follow_email' => 'Follow by email',
+    'public.follow_email' => 'Get updates by email',
     'public.search_title' => 'Find my booking',
     'public.search_by_code' => 'Search by booking reference code',
     'public.search_by_phone_email' => 'Or search by phone number + email',

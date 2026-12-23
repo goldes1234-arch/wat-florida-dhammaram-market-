@@ -1,5 +1,20 @@
 /* Public-facing site */
 
+.skip-link {
+  position: fixed; top: 8px; left: 8px; z-index: 200;
+  padding: 10px 14px; border-radius: var(--radius-sm);
+  background: var(--color-text); color: #fff; font-weight: 700;
+  transform: translateY(-180%); transition: transform .15s ease;
+}
+.skip-link:focus { transform: translateY(0); color: #fff; text-decoration: none; }
+.public-nav a:focus-visible, .nav-toggle:focus-visible, .nav-dropdown-toggle:focus-visible,
+.btn:focus-visible, .chip:focus-visible, .photo-grid-item:focus-visible,
+.mosaic-tile:focus-visible, .lightbox-overlay button:focus-visible {
+  outline: 3px solid var(--color-primary); outline-offset: 3px;
+}
+.lightbox-overlay button:focus-visible { outline-color: #fff; }
+.public-main:focus { outline: none; }
+
 .public-nav {
   background: var(--glass-bg-strong);
   backdrop-filter: var(--glass-blur);
@@ -36,7 +51,7 @@
 .nav-dropdown { position: relative; }
 .nav-dropdown-toggle {
   display: inline-flex; align-items: center; gap: 4px;
-  padding: 10px 4px; border: none; background: none; cursor: pointer;
+  min-height: 44px; padding: 10px 4px; border: none; background: none; cursor: pointer;
   font: inherit; font-weight: 600; color: var(--color-slate-dark);
 }
 .nav-dropdown-toggle:hover { color: var(--color-primary); }
@@ -72,7 +87,7 @@
   /* One row with a hamburger; the links open as a panel below it. Without JS the links stay visible (see <noscript> in the layout). */
   .nav-toggle {
     display: inline-flex; flex-direction: column; justify-content: center; gap: 4px;
-    width: 42px; height: 42px; padding: 0 10px; border: 1px solid var(--glass-border); border-radius: var(--radius-md);
+    width: 44px; height: 44px; padding: 0 10px; border: 1px solid var(--glass-border); border-radius: var(--radius-md);
     background: var(--glass-bg); cursor: pointer;
   }
   .nav-toggle span { display: block; height: 2px; border-radius: 2px; background: var(--color-text); transition: transform .2s ease, opacity .2s ease; }
@@ -524,6 +539,8 @@
   position: fixed; inset: 0; background: rgba(15, 23, 42, .82);
   display: none; align-items: center; justify-content: center; z-index: 100; padding: 24px;
 }
+.lightbox-overlay[hidden] { display: none; }
+body.lightbox-open { overflow: hidden; }
 .lightbox-overlay.is-open { display: flex; }
 .lightbox-overlay img { max-width: 92vw; max-height: 82vh; border-radius: var(--radius-md); display: block; margin: 0 auto; }
 .lightbox-figure { margin: 0; max-width: 92vw; }
@@ -558,7 +575,7 @@
 .lightbox-nav[hidden] { display: none; }
 .lightbox-close {
   position: absolute; top: 20px; right: 24px;
-  width: 40px; height: 40px; border-radius: 50%;
+  width: 44px; height: 44px; border-radius: 50%;
   background: rgba(255,255,255,.15); color: #fff; border: none; font-size: 20px; cursor: pointer;
 }
 .lightbox-close:hover { background: rgba(255,255,255,.3); }

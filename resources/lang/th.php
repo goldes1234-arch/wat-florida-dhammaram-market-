@@ -3,6 +3,7 @@
 return [
     // common
     'common.app_name' => 'ระบบจองพื้นที่ขายของ',
+    'common.skip_to_content' => 'ข้ามไปยังเนื้อหา',
     'common.save' => 'บันทึก',
     'common.cancel' => 'ยกเลิก',
     'common.edit' => 'แก้ไข',
@@ -771,9 +772,9 @@ return [
     'public.how_it_works_step2_title' => 'เลือกล็อก',
     'public.how_it_works_step2_desc' => 'ดูผังพื้นที่ เลือกล็อกที่ว่างและถูกใจ',
     'public.how_it_works_step3_title' => 'จ่ายเงิน/ยืนยัน',
-    'public.how_it_works_step3_desc' => 'กรอกข้อมูล เลือกวิธีชำระเงิน เสร็จแล้วรอยืนยัน',
+    'public.how_it_works_step3_desc' => 'กรอกข้อมูล เลือกวิธีชำระเงิน แล้วรอรับการยืนยัน',
     'public.contact_banner_title' => 'มีคำถามเกี่ยวกับการจอง?',
-    'public.contact_banner_text' => 'ติดต่อเราได้ทางอีเมล โทรศัพท์ หรือ LINE เราพร้อมช่วยเหลือ',
+    'public.contact_banner_text' => 'ติดต่อเราได้ทางอีเมล โทรศัพท์ หรือ LINE เราพร้อมตอบคำถาม',
     'public.contact_banner_button' => 'ติดต่อเรา →',
     'public.gallery_view_all' => 'ดูภาพทั้งหมด (:count รูป)',
     'public.gallery_see_all' => 'ดูทั้งหมด',

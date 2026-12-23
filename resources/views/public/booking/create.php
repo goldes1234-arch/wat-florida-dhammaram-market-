@@ -28,7 +28,7 @@
       <div class="form-row">
         <div class="form-group">
           <label for="booker-phone"><?= __('booking.booker_phone') ?></label>
-          <input id="booker-phone" type="tel" name="booker_phone" class="form-control" autocomplete="tel" value="<?= e(old('booker_phone')) ?>" required>
+          <input id="booker-phone" type="tel" name="booker_phone" class="form-control" autocomplete="tel" inputmode="tel" value="<?= e(old('booker_phone')) ?>" required>
         </div>
         <div class="form-group">
           <label for="booker-email"><?= __('booking.booker_email') ?> <span class="optional-tag">(<?= __('common.optional') ?>)</span></label>
@@ -36,13 +36,13 @@
         </div>
       </div>
       <div class="form-group">
-        <label><?= __('booking.items_for_sale_label') ?></label>
-        <input type="text" name="items_for_sale" class="form-control" maxlength="200" value="<?= e(old('items_for_sale')) ?>" placeholder="<?= e(__('public.items_for_sale_placeholder')) ?>" required>
+        <label for="items-for-sale"><?= __('booking.items_for_sale_label') ?></label>
+        <input id="items-for-sale" type="text" name="items_for_sale" class="form-control" maxlength="200" value="<?= e(old('items_for_sale')) ?>" placeholder="<?= e(__('public.items_for_sale_placeholder')) ?>" required>
         <p class="form-hint"><?= __('public.items_for_sale_hint') ?></p>
       </div>
       <div class="form-group">
-        <label><?= __('public.shop_photo_label') ?> <span class="optional-tag">(<?= __('common.optional') ?>)</span></label>
-        <input type="file" name="shop_photo" class="form-control" accept="image/jpeg,image/png,image/webp">
+        <label for="shop-photo"><?= __('public.shop_photo_label') ?> <span class="optional-tag">(<?= __('common.optional') ?>)</span></label>
+        <input id="shop-photo" type="file" name="shop_photo" class="form-control" accept="image/jpeg,image/png,image/webp">
         <p class="form-hint"><?= __('public.shop_photo_hint') ?></p>
       </div>
     </div>

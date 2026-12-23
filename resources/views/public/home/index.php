@@ -5,7 +5,7 @@ $heroBannerUrl = !empty($settings['hero_banner_image']) ? upload_url($settings['
 
 <?php if ($heroBannerUrl): ?>
   <div class="hero-banner-media" style="margin:-36px -20px 0;background-image:url('<?= $heroBannerUrl ?>')">
-    <img src="<?= e($heroBannerUrl) ?>" alt="">
+    <img src="<?= e($heroBannerUrl) ?>" alt="<?= e(($settings['org_name'] ?: __('common.app_name')) . ' — ' . __('public.gallery_title')) ?>" fetchpriority="high">
   </div>
 <?php endif; ?>
 <?php

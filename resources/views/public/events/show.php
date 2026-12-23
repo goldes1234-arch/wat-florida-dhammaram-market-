@@ -239,12 +239,12 @@ $eventImages = event_images($event);
           <?= csrf_field() ?>
           <div class="hp-field"><label for="notify-website">Website</label><input id="notify-website" type="text" name="website" tabindex="-1" autocomplete="off"></div>
           <div class="form-group">
-            <label><?= __('public.notify_form_email') ?></label>
-            <input type="email" name="email" class="form-control" autocomplete="email">
+            <label for="notify-email"><?= __('public.notify_form_email') ?></label>
+            <input id="notify-email" type="email" name="email" class="form-control" autocomplete="email">
           </div>
           <div class="form-group">
-            <label><?= __('public.notify_form_phone') ?></label>
-            <input type="tel" name="phone" class="form-control" autocomplete="tel">
+            <label for="notify-phone"><?= __('public.notify_form_phone') ?></label>
+            <input id="notify-phone" type="tel" name="phone" class="form-control" autocomplete="tel" inputmode="tel">
           </div>
           <p class="form-hint mb-4"><?= __('public.notify_hint') ?></p>
           <button type="submit" class="btn btn-accent btn-block"><?= __('public.notify_me') ?></button>
@@ -260,16 +260,16 @@ $eventImages = event_images($event);
           <?= csrf_field() ?>
           <div class="hp-field"><label for="waitlist-website">Website</label><input id="waitlist-website" type="text" name="website" tabindex="-1" autocomplete="off"></div>
           <div class="form-group">
-            <label><?= __('booking.booker_name') ?></label>
-          <input type="text" name="name" class="form-control" autocomplete="name" required>
+            <label for="waitlist-name"><?= __('booking.booker_name') ?></label>
+          <input id="waitlist-name" type="text" name="name" class="form-control" autocomplete="name" required>
           </div>
           <div class="form-group">
-            <label><?= __('booking.booker_phone') ?></label>
-          <input type="tel" name="phone" class="form-control" autocomplete="tel" required>
+            <label for="waitlist-phone"><?= __('booking.booker_phone') ?></label>
+          <input id="waitlist-phone" type="tel" name="phone" class="form-control" autocomplete="tel" inputmode="tel" required>
           </div>
           <div class="form-group">
-            <label><?= __('booking.booker_email') ?> <span class="optional-tag">(<?= __('common.optional') ?>)</span></label>
-          <input type="email" name="email" class="form-control" autocomplete="email">
+            <label for="waitlist-email"><?= __('booking.booker_email') ?> <span class="optional-tag">(<?= __('common.optional') ?>)</span></label>
+          <input id="waitlist-email" type="email" name="email" class="form-control" autocomplete="email">
           </div>
           <button type="submit" class="btn btn-accent btn-block"><?= icon('plus-circle') ?> <?= __('public.waitlist_join') ?></button>
         </form>

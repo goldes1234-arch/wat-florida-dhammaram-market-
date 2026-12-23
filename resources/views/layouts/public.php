@@ -37,6 +37,7 @@ $metaUrl = current_url();
 <noscript><style>.public-nav-links{display:flex !important}.nav-toggle{display:none !important}</style></noscript>
 </head>
 <body>
+<a class="skip-link" href="#main-content"><?= e(__('common.skip_to_content')) ?></a>
 <?= partial('staging_banner') ?>
 <nav class="public-nav">
   <div class="container nav-inner">
@@ -56,8 +57,8 @@ $metaUrl = current_url();
       <?php $downloadCategories = \App\Models\DownloadCategory::allWithFiles(); ?>
       <?php if ($downloadCategories): ?>
         <div class="nav-dropdown">
-          <button type="button" class="nav-dropdown-toggle"><?= __('nav.downloads') ?> <span class="nav-dropdown-caret" aria-hidden="true">&#9662;</span></button>
-          <div class="nav-dropdown-menu">
+          <button type="button" class="nav-dropdown-toggle" id="downloadsToggle" aria-controls="downloadsMenu" aria-expanded="false"><?= __('nav.downloads') ?> <span class="nav-dropdown-caret" aria-hidden="true">&#9662;</span></button>
+          <div class="nav-dropdown-menu" id="downloadsMenu">
             <?php foreach ($downloadCategories as $downloadCategory): ?>
               <a href="<?= base_url('downloads/' . $downloadCategory['id']) ?>"><?= e($downloadCategory['name']) ?></a>
             <?php endforeach; ?>
@@ -75,7 +76,7 @@ $metaUrl = current_url();
   </div>
 </nav>
 
-<main class="public-main">
+<main class="public-main" id="main-content" tabindex="-1">
   <div class="container">
     <?= partial('flash') ?>
     <?= $content ?>
@@ -127,15 +128,15 @@ foreach (\App\Models\SocialLink::all() as $extraLink) {
   </div>
 </footer>
 
-<div class="lightbox-overlay" id="lightbox">
-  <button class="lightbox-close" type="button" aria-label="Close">&times;</button>
-  <button class="lightbox-share" type="button" data-copied="<?= e(__('public.link_copied')) ?>">⤴ <?= __('public.share') ?></button>
-  <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous">&lsaquo;</button>
+<div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" data-image-label="<?= e(__('public.gallery_title')) ?>" hidden>
+  <button class="lightbox-close" type="button" aria-label="<?= e(__('common.close')) ?>">&times;</button>
+  <button class="lightbox-share" type="button" aria-label="<?= e(__('public.share')) ?>" data-copied="<?= e(__('public.link_copied')) ?>">⤴ <?= __('public.share') ?></button>
+  <button class="lightbox-nav lightbox-prev" type="button" aria-label="<?= e(__('common.prev')) ?>">&lsaquo;</button>
   <figure class="lightbox-figure">
     <div class="lightbox-stage"><img src="" alt="" draggable="false"></div>
-    <figcaption class="lightbox-caption"></figcaption>
+    <figcaption class="lightbox-caption" id="lightboxCaption"></figcaption>
   </figure>
-  <button class="lightbox-nav lightbox-next" type="button" aria-label="Next">&rsaquo;</button>
+  <button class="lightbox-nav lightbox-next" type="button" aria-label="<?= e(__('common.next')) ?>">&rsaquo;</button>
   <div class="lightbox-thumbs" hidden></div>
 </div>
 

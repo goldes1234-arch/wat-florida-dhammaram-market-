@@ -14,10 +14,10 @@ $locale = \App\Core\Lang::locale();
 
 <?php if (count($albums) > 0): ?>
   <div class="album-chips mb-4">
-    <a href="<?= base_url('gallery') ?>" class="chip<?= $eventId === 0 ? ' is-active' : '' ?>"><?= __('public.gallery_all_albums') ?></a>
+    <a href="<?= base_url('gallery') ?>" class="chip<?= $eventId === 0 ? ' is-active' : '' ?>"<?= $eventId === 0 ? ' aria-current="page"' : '' ?>><?= __('public.gallery_all_albums') ?></a>
     <?php foreach ($albums as $album): ?>
       <?php $albumName = $locale === 'en' ? ($album['name_en'] ?: $album['name_th']) : $album['name_th']; ?>
-      <a href="<?= base_url('gallery?event=' . (int) $album['id']) ?>" class="chip<?= $eventId === (int) $album['id'] ? ' is-active' : '' ?>"><?= e($albumName) ?> <small>(<?= (int) $album['photo_count'] ?>)</small></a>
+      <a href="<?= base_url('gallery?event=' . (int) $album['id']) ?>" class="chip<?= $eventId === (int) $album['id'] ? ' is-active' : '' ?>"<?= $eventId === (int) $album['id'] ? ' aria-current="page"' : '' ?>><?= e($albumName) ?> <small>(<?= (int) $album['photo_count'] ?>)</small></a>
     <?php endforeach; ?>
   </div>
 <?php endif; ?>
